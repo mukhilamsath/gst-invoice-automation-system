@@ -1,0 +1,21 @@
+package com.gst.invoice_system.controller;
+
+import com.gst.invoice_system.dto.DashboardResponse;
+import com.gst.invoice_system.service.DashboardService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/dashboard")
+@RequiredArgsConstructor
+public class DashboardController {
+
+    private final DashboardService dashboardService;
+
+    @GetMapping("/stats")
+    public DashboardResponse getStats() {
+        return dashboardService.getDashboardStats();
+    }
+}
